@@ -1,90 +1,134 @@
 @extends('layouts.app')
 
-@section('title', 'Pembayaran - ' . $transaction->event->title)
+@section('title', 'Pembayaran — ' . $transaction->event->title)
 
 @section('content')
-<main class="max-w-3xl mx-auto px-6 py-20 text-center">
-    <div class="bg-white rounded-3xl border border-slate-200 p-12 shadow-sm inline-block w-full max-w-md">
-        <div class="w-20 h-20 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center mx-auto mb-6">
-            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path>
-            </svg>
-        </div>
-        <h2 class="text-2xl font-black mb-2">Selesaikan Pembayaran</h2>
-        <p class="text-slate-500 mb-8">Mohon selesaikan pembayaran tiket Anda untuk event <strong>{{ $transaction->event->title }}</strong>.</p>
-        <div class="p-6 bg-slate-50 rounded-2xl border border-slate-100 mb-8">
-            <p class="text-sm text-slate-400 font-bold uppercase tracking-wider mb-1">Total Tagihan</p>
-            <h3 class="text-4xl font-extrabold text-indigo-600">Rp {{ number_format($transaction->total_price, 0, ',', '.') }}</h3>
-            <p class="text-xs text-slate-400 mt-2">Order ID: {{ $transaction->order_id }}</p>
-        </div>
+<main class="max-w-2xl mx-auto px-4 sm:px-6 py-12 lg:py-16">
+    <!-- Step Indicator -->
+    <div class="anim-fade-up flex justify-center mb-8">
+        <ol class="flex items-center gap-2 text-xs font-semibold">
+            <li class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">
+                <span class="font-mono">1</span> Data Pemesan
+            </li>
+            <span class="text-stone-300">/</span>
+            <li class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-600 text-white shadow-xs">
+                <span class="font-mono">2</span> Pembayaran
+            </li>
+            <span class="text-stone-300">/</span>
+            <li class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-stone-200 text-stone-500">
+                <span class="font-mono">3</span> E-Ticket
+            </li>
+        </ol>
+    </div>
 
-        @if(isset($mockMode) && $mockMode)
-            <div class="mb-6 p-4 rounded-2xl bg-amber-100 border border-amber-200 text-amber-900 text-sm text-left">
-                <strong>Mode Demo:</strong> Kunci Midtrans belum dikonfigurasi atau masih placeholder.
-                Pembayaran akan menggunakan alur dummy agar Anda tetap bisa melanjutkan.
+    <div class="anim-scale-in anim-delay-1 bg-white rounded-2xl border border-stone-200 shadow-xs overflow-hidden">
+        <!-- Header -->
+        <div class="px-6 sm:px-8 py-6 border-b border-stone-100 flex items-center justify-between gap-4">
+            <div>
+                <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-600">
+                    <span class="relative flex h-2 w-2">
+                        <span class="anim-pulse-dot absolute inline-flex h-full w-full rounded-full bg-brand-500"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-600"></span>
+                    </span>
+                    Menunggu Pembayaran
+                </p>
+                <h1 class="text-xl sm:text-2xl font-extrabold text-ink mt-1">Selesaikan Tagihan Anda</h1>
             </div>
-        @endif
-
-        <button id="pay-button" class="w-full py-5 bg-indigo-600 text-white rounded-2xl font-black text-xl shadow-xl shadow-indigo-200 hover:bg-indigo-700 transition animate-bounce-in">
-            Bayar Sekarang
-        </button>
-
-        @if(app()->isLocal() || config('app.debug'))
-            <div class="mt-4 space-y-3">
-                <form action="{{ route('checkout.forceSuccess', $transaction->order_id) }}" method="POST">
-                    @csrf
-                    <button type="submit" class="w-full py-4 bg-emerald-600 text-white rounded-2xl font-black text-base hover:bg-emerald-700 transition">
-                        Tandai Pembayaran Berhasil (Pengujian Lokal)
-                    </button>
-                </form>
-                <a href="{{ route('checkout.forceSuccess.get', $transaction->order_id) }}" class="block w-full text-center py-4 bg-slate-900 text-white rounded-2xl font-black text-base hover:bg-slate-700 transition">
-                    Tandai Berhasil via Link Langsung
-                </a>
+            <div class="w-11 h-11 rounded-xl bg-brand-50 text-brand-700 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+                </svg>
             </div>
-        @endif
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-6">
+            <!-- Invoice Details -->
+            <div class="rounded-xl bg-canvas border border-stone-200 p-5 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-stone-200/80">
+                    <span class="text-xs font-semibold text-stone-500">Kode Pesanan</span>
+                    <span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-white border border-stone-200 text-ink">
+                        {{ $transaction->order_id }}
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                    <div>
+                        <p class="text-xs text-stone-500">Event</p>
+                        <p class="font-bold text-ink mt-0.5">{{ $transaction->event->title }}</p>
+                    </div>
+                    <div>
+                        <p class="text-xs text-stone-500">Pemesan</p>
+                        <p class="font-bold text-ink mt-0.5">{{ $transaction->customer_name }}</p>
+                        <p class="text-xs text-stone-500">{{ $transaction->customer_email }}</p>
+                    </div>
+                </div>
+
+                <div class="pt-3 border-t border-stone-200/80 flex items-baseline justify-between">
+                    <span class="text-sm font-bold text-stone-700">Total Tagihan</span>
+                    <span class="text-2xl sm:text-3xl font-extrabold text-brand-700 font-mono tabular-nums">
+                        Rp {{ number_format($transaction->total_price, 0, ',', '.') }}
+                    </span>
+                </div>
+            </div>
+
+            @if(isset($mockMode) && $mockMode)
+                <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm leading-relaxed">
+                    <p class="font-bold mb-0.5">Mode Simulasi Pembayaran Aktif</p>
+                    <p class="text-amber-800">Kunci Midtrans belum dikonfigurasi pada <code class="font-mono bg-amber-100 px-1 rounded">.env</code>. Klik tombol di bawah untuk mensimulasikan pembayaran berhasil.</p>
+                </div>
+            @endif
+
+            <button id="pay-button" type="button"
+                class="w-full py-3.5 px-6 bg-brand-600 text-white rounded-xl font-bold text-base hover:bg-brand-700 active:scale-[0.98] transition-all shadow-sm">
+                {{ (isset($mockMode) && $mockMode) ? 'Simulasikan Pembayaran Berhasil' : 'Bayar Sekarang via Midtrans' }}
+            </button>
+
+            @if(app()->isLocal() || config('app.debug'))
+                <div class="pt-4 border-t border-stone-100">
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-stone-400 mb-3">Panel Pengujian Lokal (Debug Mode)</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <form action="{{ route('checkout.forceSuccess', $transaction->order_id) }}" method="POST">
+                            @csrf
+                            <button type="submit"
+                                class="w-full py-2.5 px-4 bg-emerald-600 text-white rounded-lg text-xs font-bold hover:bg-emerald-700 transition">
+                                Tandai Lunas (POST)
+                            </button>
+                        </form>
+                        <a href="{{ route('checkout.forceSuccess.get', $transaction->order_id) }}"
+                            class="w-full py-2.5 px-4 bg-stone-800 text-white rounded-lg text-xs font-bold text-center hover:bg-stone-900 transition">
+                            Tandai Lunas (Direct Link)
+                        </a>
+                    </div>
+                </div>
+            @endif
+        </div>
     </div>
 </main>
+@endsection
 
+@push('scripts')
 @if(!isset($mockMode) || !$mockMode)
     <script src="https://app.sandbox.midtrans.com/snap/snap.js" data-client-key="{{ env('MIDTRANS_CLIENT_KEY') }}"></script>
     <script type="text/javascript">
-        document.getElementById('pay-button').onclick = function () {
+        document.getElementById('pay-button').addEventListener('click', function () {
             snap.pay('{{ $transaction->snap_token }}', {
-                onSuccess: function(result) {
+                onSuccess: function () {
                     window.location.href = '{{ route('checkout.success', $transaction->order_id) }}';
                 },
-                onPending: function(result) {
+                onPending: function () {
                     window.location.href = '{{ route('checkout.success', $transaction->order_id) }}';
                 },
-                onError: function(result) {
-                    alert('Pembayaran Gagal!');
+                onError: function () {
+                    alert('Pembayaran gagal diproses. Silakan coba kembali.');
                 }
             });
-        };
-
-        window.onload = function() {
-            document.getElementById('pay-button').click();
-        };
+        });
     </script>
 @else
     <script type="text/javascript">
-        document.getElementById('pay-button').onclick = function () {
-            alert('Mode demo: pembayaran dummy berhasil. Anda akan diarahkan ke halaman sukses.');
+        document.getElementById('pay-button').addEventListener('click', function () {
             window.location.href = '{{ route('checkout.success', $transaction->order_id) }}';
-        };
-
-        window.onload = function() {
-            document.getElementById('pay-button').click();
-        };
+        });
     </script>
 @endif
-
-<style>
-    @keyframes bounce-in {
-        0% { transform: scale(0.9); opacity: 0; }
-        70% { transform: scale(1.05); opacity: 1; }
-        100% { transform: scale(1); }
-    }
-    .animate-bounce-in { animation: bounce-in 0.4s ease-out forwards; }
-</style>
-@endsection
+@endpush

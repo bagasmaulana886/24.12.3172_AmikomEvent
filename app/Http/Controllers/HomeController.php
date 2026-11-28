@@ -17,10 +17,9 @@ class HomeController extends Controller
 
         // 2. Buat kueri dasar untuk mengambil event:
         // - Gunakan Eager loading `category`
-        // - Hanya tampilkan kegiatan dengan jadwal yang belum kedaluwarsa (>= hari ini)
+        // - Prioritaskan event mendatang terlebih dahulu, tetap tampilkan seluruh event terdaftar
         $query = Event::with('category')
-            ->where('date', '>=', now())
-            ->orderBy('date', 'asc');
+            ->orderByRaw('CASE WHEN date >= ? THEN 0 ELSE 1 END ASC, date ASC', [now()]);
 
         // 3. Filter query jika url memiliki parameter pencarian spesifik ?category=...
         if ($request->has('category') && $request->category != '') {

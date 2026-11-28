@@ -20,7 +20,7 @@ class DatabaseSeeder extends Seeder
     {
         // 1. Akun Admin Utama
         User::create([
-            'name' => 'Admin Amikom',
+            'name' => 'Bagas Maulana',
             'email' => 'admin@amikom.ac.id',
             'password' => 'admin123',
             'role' => 'admin',
@@ -62,7 +62,7 @@ class DatabaseSeeder extends Seeder
             'location' => 'Ruang Cinema - Kampus Utama',
             'price' => 45000,
             'stock' => 150,
-            'poster_path' => 'posters/event-2.png',
+            'poster_path' => 'posters/event-2.jpg',
         ]);
 
         Event::create([
@@ -73,7 +73,7 @@ class DatabaseSeeder extends Seeder
             'location' => 'Lab Komputer Jl. Ring Road',
             'price' => 35000,
             'stock' => 80,
-            'poster_path' => 'posters/event-3.png',
+            'poster_path' => 'posters/event-3.jpg',
         ]);
 
         Event::create([
@@ -84,7 +84,7 @@ class DatabaseSeeder extends Seeder
             'location' => 'Gedung Olahraga - Amikom',
             'price' => 25000,
             'stock' => 200,
-            'poster_path' => 'posters/event-4.png',
+            'poster_path' => 'posters/event-4.jpg',
         ]);
 
         Event::create([
@@ -95,7 +95,7 @@ class DatabaseSeeder extends Seeder
             'location' => 'Aula Serbaguna - Downtown',
             'price' => 75000,
             'stock' => 120,
-            'poster_path' => 'posters/event-5.png',
+            'poster_path' => 'posters/event-5.jpg',
         ]);
 
         Event::create([
@@ -106,7 +106,7 @@ class DatabaseSeeder extends Seeder
             'location' => 'Studio Desain - Gedung Kreatif',
             'price' => 40000,
             'stock' => 60,
-            'poster_path' => 'posters/event-6.png',
+            'poster_path' => 'posters/event-6.jpg',
         ]);
 
         Event::create([
@@ -117,7 +117,7 @@ class DatabaseSeeder extends Seeder
             'location' => 'Lapangan Futsal Modern - Sports Center',
             'price' => 15000,
             'stock' => 250,
-            'poster_path' => 'posters/event-7.png',
+            'poster_path' => 'posters/event-7.jpg',
         ]);
 
         // 4. Seed Partner Data
